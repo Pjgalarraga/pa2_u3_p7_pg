@@ -1,23 +1,24 @@
 package pg.edu.uce.avanzada;
 
-import java.time.LocalDate;
+
 
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-import pg.edu.uce.avanzada.application.PasaporteService;
-import pg.edu.uce.avanzada.application.PersonaService;
-import pg.edu.uce.avanzada.domain.model.Pasaporte;
-import pg.edu.uce.avanzada.domain.model.Persona;
+import pg.edu.uce.avanzada.application.EstudianteService;
+import pg.edu.uce.avanzada.application.ExpedienteAcademicoService;
+import pg.edu.uce.avanzada.domain.model.Estudiante;
+import pg.edu.uce.avanzada.domain.model.ExpedienteAcademico;
+
 
 @QuarkusMain
 public class Main implements QuarkusApplication {
 
     @Inject
-    private PersonaService personaService;
+    EstudianteService estudianteService;
 
     @Inject
-    private PasaporteService pasaporteService;
+    ExpedienteAcademicoService expedienteAcademicoService;
 
     public static void main(String[] args) {
         io.quarkus.runtime.Quarkus.run(Main.class, args);
@@ -28,32 +29,35 @@ public class Main implements QuarkusApplication {
 
         System.out.println("Iniciando Quarkus...");
 
-        // insertar una persona sin pasaporte
-        Persona p1 = new Persona();
-        p1.setNombre("Pedro");
-        p1.setCedula("1728840362");
+        //Guardamos solo un estudiante
+        Estudiante e1 = new Estudiante();
+        e1.setNombre("Pedro");
+        e1.setCedula("1728840362");
 
-        // this.personaService.create(p1);
+       // this.estudianteService.create(e1);
 
-        // insertar una persona con pasaporte
-        Persona p2 = new Persona();
-        p2.setNombre("Luis");
-        p2.setCedula("1728840343");
 
-        Pasaporte pa2 = new Pasaporte();
-        pa2.setFechaEmision(LocalDate.now());
-        pa2.setNumero("PAS-001");
-        pa2.setPersona(p2);
+        //Guardamos un expediente con un estudiante 
+        Estudiante e2 = new Estudiante();
+        e2.setNombre("Juan");
+        e2.setCedula("1785429831");
 
-        // this.pasaporteService.create(pa2);
 
-        Persona persona = this.personaService.readById(1);
+        ExpedienteAcademico expedienteAcademico = new ExpedienteAcademico();
+        expedienteAcademico.setCodigoMatricula("EXP-001");
+        expedienteAcademico.setPromedio(16.50);
+        expedienteAcademico.setEstudiante(e2);
 
-        System.out.println("Persona encontrada: " + persona);
+       // this.expedienteAcademicoService.create(expedienteAcademico);
 
-        Pasaporte pasaporte = this.pasaporteService.readById(2);
 
-        System.out.println("Pasaporte encontrado: " + pasaporte);
+       Estudiante estudiante = this.estudianteService.readById(1);
+       System.out.println("Estudiante encontrado: " + estudiante);
+
+       ExpedienteAcademico expedienteAcademico2 = this.expedienteAcademicoService.readById(1);
+       System.out.println("Expediente encontrado: " + expedienteAcademico2);
+
+
 
         return 0;
     }
