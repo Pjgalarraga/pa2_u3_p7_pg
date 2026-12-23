@@ -28,32 +28,11 @@ public class Main implements QuarkusApplication {
 
         System.out.println("Iniciando Quarkus...");
 
-        // insertar una persona sin pasaporte
-        Persona p1 = new Persona();
-        p1.setNombre("Pedro");
-        p1.setCedula("1728840362");
-
-        // this.personaService.create(p1);
-
-        // insertar una persona con pasaporte
-        Persona p2 = new Persona();
-        p2.setNombre("Luis");
-        p2.setCedula("1728840343");
-
-        Pasaporte pa2 = new Pasaporte();
-        pa2.setFechaEmision(LocalDate.now());
-        pa2.setNumero("PAS-001");
-        pa2.setPersona(p2);
-
-        // this.pasaporteService.create(pa2);
-
-        Persona persona = this.personaService.readById(1);
-
-        System.out.println("Persona encontrada: " + persona);
-
+      
         Pasaporte pasaporte = this.pasaporteService.readById(2);
 
-        System.out.println("Pasaporte encontrado: " + pasaporte);
+       System.out.println(pasaporte.getNumero());
+       System.out.println(pasaporte.getFechaEmision());
 
         return 0;
     }
