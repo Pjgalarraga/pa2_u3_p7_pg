@@ -3,6 +3,7 @@ package pg.edu.uce.avanzada.domain.model;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -25,7 +26,7 @@ public class ExpedienteAcademico {
     @Column(name = "expe_promedio")
     private double promedio;
 
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, fetch = FetchType.LAZY)
     @JoinColumn(name = "expe_id_estudiante")
     private Estudiante estudiante;
 
@@ -64,7 +65,7 @@ public class ExpedienteAcademico {
     @Override
     public String toString() {
         return "ExpedienteAcademico [id=" + id + ", codigoMatricula=" + codigoMatricula + ", promedio=" + promedio
-                + ", estudiante=" + estudiante + "]";
+               + "]";
     }
 
 
